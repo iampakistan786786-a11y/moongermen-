@@ -290,4 +290,531 @@
                             </div>
 
                             <div class="w-full flex items-center justify-center pt-2">
-                                <span class="text-[11px] text-slate-400 font-medium">Click again to
+                                <span class="text-[11px] text-slate-400 font-medium">Click again to    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LernGerman MOON - A1 Vocabulary (1-368) & Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#e11d48',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            accent: '#f59e0b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        #flashcard, #live-sentence-flip-card {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); }
+        ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 4px; }
+        .german-gradient-badge {
+            background: linear-gradient(135deg, #000000 0%, #dd0000 50%, #ffcc00 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-amber-500/20 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl german-gradient-badge flex items-center justify-center text-white font-black text-xl shadow-md border border-amber-400/50">
+                        🌙
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+                            LernGerman MOON
+                            <span id="level-badge" class="bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs px-2 py-0.5 rounded-full font-semibold">A1 (368)</span>
+                        </h1>
+                        <p id="level-subtitle" class="text-xs text-slate-500 dark:text-slate-400">German A1 Vocabulary & Sentences</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <!-- Level Switcher -->
+                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+                        <button id="btn-level-a1" onclick="switchLevel('A1')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-amber-500 text-slate-950 shadow-sm">A1</button>
+                        <button id="btn-level-a2" onclick="switchLevel('A2')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-amber-500">A2</button>
+                    </div>
+
+                    <!-- Navigation Menu Dropdown Button -->
+                    <div class="relative">
+                        <button id="menu-btn" onclick="toggleMenu()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-all">
+                            <i class="fa-solid fa-bars text-base"></i>
+                            <span>Menu</span>
+                            <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" id="menu-chevron"></i>
+                        </button>
+
+                        <!-- Dropdown Menu Items -->
+                        <div id="dropdown-menu" class="hidden absolute right-0 mt-2 w-60 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-2 z-50 space-y-1">
+                            <button onclick="selectMenuOption('words')" class="menu-item-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-all">
+                                <i class="fa-solid fa-book-bookmark text-amber-500 w-5"></i> <span id="menu-label-words">A1 Vocabulary List</span>
+                            </button>
+                            <button onclick="selectMenuOption('cards')" class="menu-item-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-all">
+                                <i class="fa-solid fa-clone text-red-500 w-5"></i> Flashcards Practice
+                            </button>
+                            <button onclick="selectMenuOption('sentences')" class="menu-item-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-all">
+                                <i class="fa-solid fa-comment-dots text-amber-500 w-5"></i> <span id="menu-label-sentence">A1 Sentence Practice</span>
+                            </button>
+                            <button onclick="selectMenuOption('typing')" class="menu-item-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-all">
+                                <i class="fa-solid fa-keyboard text-purple-500 w-5"></i> <span id="menu-label-typing">A1 Typing Practice</span>
+                            </button>
+                            <button onclick="selectMenuOption('quiz')" class="menu-item-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-all">
+                                <i class="fa-solid fa-pen-ruler text-emerald-500 w-5"></i> Practice Quiz Test
+                            </button>
+                            <div class="border-t border-slate-100 dark:border-slate-800 my-1"></div>
+                            <button onclick="selectMenuOption('bulk')" class="menu-item-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-all">
+                                <i class="fa-solid fa-plus-circle text-blue-500 w-5"></i> Add / Import Words
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="theme-toggle" onclick="toggleDarkMode()" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Toggle Theme">
+                        <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- TAB 1: GERMAN VOCABULARY LIST -->
+        <section id="tab-words" class="tab-content space-y-6">
+            <div class="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="relative w-full md:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-sm"></i>
+                    <input type="text" id="search-input" oninput="renderWordList()" placeholder="Search German, English or Urdu..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+
+                <div class="flex items-center gap-3 w-full md:w-auto flex-wrap justify-between md:justify-end">
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs font-semibold text-slate-500 dark:text-slate-400">Batch:</label>
+                        <select id="filter-batch" onchange="renderWordList()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs outline-none"></select>
+                    </div>
+
+                    <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">
+                        Showing: <span id="count-display" class="text-amber-600 dark:text-amber-400 font-bold">0</span> items
+                    </div>
+
+                    <button onclick="restoreDefaultWords()" class="px-3 py-2 bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 rounded-xl text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                        <i class="fa-solid fa-rotate-left mr-1"></i>Reset List
+                    </button>
+                </div>
+            </div>
+
+            <div id="words-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-h-[72vh] overflow-y-auto pr-1"></div>
+        </section>
+
+        <!-- TAB 2: FLASHCARDS -->
+        <section id="tab-cards" class="tab-content hidden space-y-6">
+            <div class="max-w-2xl mx-auto space-y-6">
+                <div class="flex items-center justify-between bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-500">Practice Batch:</span>
+                        <select id="card-batch-select" onchange="onCardBatchChange()" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs outline-none font-medium"></select>
+                    </div>
+                    <div class="text-xs font-bold text-amber-600 dark:text-amber-400" id="card-counter">1 / 368</div>
+                </div>
+
+                <div class="perspective-1000 w-full h-80 cursor-pointer" onclick="flipCard()">
+                    <div id="flashcard" class="relative w-full h-full transform-style-3d bg-white dark:bg-slate-900 rounded-3xl border border-amber-500/30 shadow-xl p-8 flex flex-col items-center justify-between text-center select-none">
+                        <div class="absolute inset-0 backface-hidden p-8 flex flex-col items-center justify-between">
+                            <div class="w-full flex items-center justify-between">
+                                <span id="card-num-badge" class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-full text-xs font-semibold text-slate-500">#1</span>
+                                <div class="flex items-center gap-2">
+                                    <span id="card-status-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Mastered</span>
+                                    <button onclick="event.stopPropagation(); speakCurrentCard();" class="p-2.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:scale-110 transition">
+                                        <i class="fa-solid fa-volume-high text-lg"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <h3 id="card-german-text" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Abfahrt</h3>
+                                <p id="card-plural-text" class="text-sm font-semibold text-slate-400">Plural: Abfahrten</p>
+                            </div>
+
+                            <p class="text-xs text-slate-400 flex items-center gap-1">
+                                <i class="fa-solid fa-rotate"></i> Click card to flip meaning
+                            </p>
+                        </div>
+
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 p-8 flex flex-col items-center justify-between bg-slate-900 text-white rounded-3xl border border-red-500/30">
+                            <div class="w-full flex items-center justify-between">
+                                <span class="text-xs uppercase font-bold text-amber-400">Translation</span>
+                                <i class="fa-solid fa-language text-lg text-slate-400"></i>
+                            </div>
+
+                            <div class="space-y-3">
+                                <h4 id="card-english-text" class="text-2xl font-bold text-slate-100">departure</h4>
+                                <h4 id="card-urdu-text" class="text-3xl font-extrabold text-amber-400 font-serif" dir="rtl">روانگی</h4>
+                            </div>
+
+                            <p class="text-xs text-slate-400">Click to return to front</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-4">
+                    <button onclick="prevCard()" class="px-5 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl font-bold text-slate-700 dark:text-slate-200 shadow-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </button>
+                    <button onclick="markStatus('mastered')" class="px-4 py-3 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 rounded-2xl font-bold text-xs hover:bg-emerald-500/20 transition">
+                        <i class="fa-solid fa-check mr-1"></i> Mastered
+                    </button>
+                    <button onclick="nextCard()" class="px-5 py-3 bg-red-600 hover:bg-red-700 text-white rounded-2xl font-bold shadow-md transition flex items-center gap-2">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: SENTENCE PRACTICE -->
+        <section id="tab-sentences" class="tab-content hidden space-y-6">
+            <div class="max-w-xl mx-auto space-y-6">
+                <div class="text-center space-y-1">
+                    <h2 id="sentence-tab-title" class="text-2xl font-extrabold text-slate-900 dark:text-white">A1 Sentence Practice</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                        Yahan apna word ya idea likhein, aur app usko German sentence mein convert karke card par set kar degi!
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1">Apna Word / Sentence Likhein:</label>
+                        <input type="text" id="user-input-prompt" onkeydown="if(event.key==='Enter') generateCustomSentenceCard()" placeholder="e.g. Abfahrt, Apfel, Bahnhof, Haus..." class="w-full px-4 py-3 rounded-xl border border-amber-500/40 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <button onclick="generateCustomSentenceCard()" class="flex-1 py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl shadow transition text-xs sm:text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Create Sentence Card
+                        </button>
+                        <button onclick="loadRandomSentence()" class="px-4 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold rounded-xl transition text-xs flex items-center gap-1">
+                            <i class="fa-solid fa-shuffle"></i> Random
+                        </button>
+                    </div>
+                </div>
+
+                <div class="perspective-1000 w-full h-[320px] cursor-pointer" onclick="flipLiveSentenceCard()">
+                    <div id="live-sentence-flip-card" class="relative w-full h-full transform-style-3d bg-white dark:bg-slate-900 rounded-3xl border-2 border-amber-500/40 shadow-2xl p-6 sm:p-8 flex flex-col justify-between text-center select-none">
+                        <div class="absolute inset-0 backface-hidden p-6 sm:p-8 flex flex-col justify-between items-center">
+                            <div class="w-full flex items-center justify-between">
+                                <span class="px-3 py-1 bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-full text-[10px] font-extrabold uppercase tracking-widest border border-amber-500/25">German Sentence</span>
+                                <button onclick="event.stopPropagation(); speakLiveSentence();" class="p-2.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:scale-110 transition shadow-sm" title="Listen">
+                                    <i class="fa-solid fa-volume-high text-sm"></i>
+                                </button>
+                            </div>
+
+                            <div class="space-y-2 my-auto">
+                                <h3 id="live-card-german" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Die Abfahrt ist um acht Uhr.</h3>
+                                <p class="text-xs text-slate-400">Card par click karke back translation dekhein</p>
+                            </div>
+
+                            <div class="w-full flex items-center justify-center pt-2">
+                                <span class="text-[11px] font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1.5 bg-amber-500/10 px-3 py-1.5 rounded-xl">
+                                    <i class="fa-solid fa-rotate"></i> Click to Flip Card
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 p-6 sm:p-8 flex flex-col justify-between items-center bg-slate-950 text-white rounded-3xl border-2 border-red-500/30">
+                            <div class="w-full flex items-center justify-between">
+                                <span class="text-[10px] uppercase font-extrabold text-red-400 tracking-widest">Translations</span>
+                                <i class="fa-solid fa-language text-lg text-amber-400"></i>
+                            </div>
+
+                            <div class="space-y-4 w-full my-auto">
+                                <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
+                                    <span class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">English Translation</span>
+                                    <h4 id="live-card-english" class="text-base sm:text-lg font-bold text-slate-100 mt-0.5">The departure is at eight o'clock.</h4>
+                                </div>
+                                <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
+                                    <span class="text-[9px] text-amber-400 uppercase font-bold tracking-wider">اردو ترجمہ</span>
+                                    <h4 id="live-card-urdu" class="text-xl sm:text-2xl font-extrabold text-amber-400 font-serif mt-0.5" dir="rtl">روانگی آٹھ بجے ہے۔</h4>
+                                </div>
+                            </div>
+
+                            <div class="w-full flex items-center justify-center pt-2">
+                                <span class="text-[11px] text-slate-400 font-medium">Click again to return</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3.5: TYPING PRACTICE -->
+        <section id="tab-typing" class="tab-content hidden space-y-6">
+            <div class="max-w-2xl mx-auto space-y-5">
+                <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h2 id="typing-tab-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-keyboard text-purple-500"></i> A1 Typing Practice
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Har word ke hisaab se German sentence type karein!</p>
+                    </div>
+                    <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-around sm:justify-end">
+                        <div class="px-3 py-1.5 bg-amber-500/10 border border-amber-500/20 rounded-xl text-center">
+                            <div class="text-[10px] font-bold uppercase text-amber-600 dark:text-amber-400">Progress</div>
+                            <div id="typing-progress-badge" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">1 / 368</div>
+                        </div>
+                        <div class="px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-center">
+                            <div class="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400">Accuracy</div>
+                            <div id="typing-accuracy-badge" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">100%</div>
+                        </div>
+                        <div class="px-3 py-1.5 bg-purple-500/10 border border-purple-500/20 rounded-xl text-center">
+                            <div class="text-[10px] font-bold uppercase text-purple-600 dark:text-purple-400">Speed</div>
+                            <div id="typing-wpm-badge" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">0 WPM</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-5 sm:p-7 rounded-3xl border-2 border-purple-500/30 shadow-xl space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-2">
+                            <span id="typing-word-tag" class="px-3 py-1 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-full text-xs font-extrabold border border-purple-500/20">
+                                Word #1: Abfahrt
+                            </span>
+                            <span id="typing-word-meaning" class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                (departure • روانگی)
+                            </span>
+                        </div>
+                        <button onclick="speakTypingSentence()" class="p-2.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:scale-110 transition" title="Listen Sentence">
+                            <i class="fa-solid fa-volume-high text-sm"></i>
+                        </button>
+                    </div>
+
+                    <div class="space-y-2 text-center py-2">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Type This German Sentence:</div>
+                        <div id="typing-target-display" class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-wide leading-relaxed select-none break-words px-2 py-3 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800"></div>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 pt-1 text-xs">
+                            <span id="typing-sentence-en" class="text-slate-600 dark:text-slate-300 font-medium"></span>
+                            <span class="hidden sm:inline text-slate-400">•</span>
+                            <span id="typing-sentence-ur" class="text-amber-600 dark:text-amber-400 font-bold font-serif" dir="rtl"></span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="relative">
+                            <input type="text" id="typing-user-input" oninput="handleTypingInput()" onkeydown="handleTypingKeydown(event)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Yahan upar wala sentence type karein..." class="w-full px-4 py-3.5 sm:py-4 rounded-2xl border-2 border-purple-500/40 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-base sm:text-lg font-bold outline-none focus:ring-4 focus:ring-purple-500/20 focus:border-purple-500 transition">
+                        </div>
+
+                        <div id="typing-feedback" class="min-h-[20px] text-center text-xs font-bold text-slate-500 dark:text-slate-400"></div>
+
+                        <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-[11px] font-bold text-slate-400 mr-1">German Keys:</span>
+                                <button type="button" onclick="insertGermanChar('ä')" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 font-extrabold text-sm border border-slate-200 dark:border-slate-700 transition active:scale-95">ä</button>
+                                <button type="button" onclick="insertGermanChar('ö')" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 font-extrabold text-sm border border-slate-200 dark:border-slate-700 transition active:scale-95">ö</button>
+                                <button type="button" onclick="insertGermanChar('ü')" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 font-extrabold text-sm border border-slate-200 dark:border-slate-700 transition active:scale-95">ü</button>
+                                <button type="button" onclick="insertGermanChar('ß')" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 font-extrabold text-sm border border-slate-200 dark:border-slate-700 transition active:scale-95">ß</button>
+                                <button type="button" onclick="insertGermanChar('Ä')" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 font-extrabold text-sm border border-slate-200 dark:border-slate-700 transition active:scale-95">Ä</button>
+                                <button type="button" onclick="insertGermanChar('Ö')" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 font-extrabold text-sm border border-slate-200 dark:border-slate-700 transition active:scale-95">Ö</button>
+                                <button type="button" onclick="insertGermanChar('Ü')" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 font-extrabold text-sm border border-slate-200 dark:border-slate-700 transition active:scale-95">Ü</button>
+                            </div>
+
+                            <div class="flex items-center gap-2 ml-auto">
+                                <button type="button" onclick="prevTypingSentence()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs transition flex items-center gap-1">
+                                    <i class="fa-solid fa-arrow-left"></i> Prev
+                                </button>
+                                <button type="button" onclick="nextTypingSentence()" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow transition flex items-center gap-1.5">
+                                    Next Sentence <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: PRACTICE QUIZ TEST -->
+        <section id="tab-quiz" class="tab-content hidden space-y-6">
+            <div class="max-w-2xl mx-auto bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                    <div>
+                        <h2 id="quiz-title" class="text-xl font-extrabold text-slate-900 dark:text-white">A1 Vocabulary Quiz</h2>
+                        <p class="text-xs text-slate-500">Test your German to English & Urdu meaning</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs font-bold text-slate-400 uppercase">Score</span>
+                        <div id="quiz-score" class="text-xl font-black text-emerald-600 dark:text-emerald-400">0 / 0</div>
+                    </div>
+                </div>
+
+                <div id="quiz-question-box" class="space-y-5">
+                    <div class="flex items-center justify-between">
+                        <span id="quiz-q-counter" class="text-xs font-bold text-amber-600 dark:text-amber-400">Question 1 of 10</span>
+                        <button onclick="speakQuizWord()" class="p-2 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:scale-110 transition">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+
+                    <div class="text-center py-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200/70 dark:border-slate-700/70">
+                        <span class="text-[11px] uppercase font-bold text-slate-400">German Word</span>
+                        <h3 id="quiz-german-word" class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Abfahrt</h3>
+                        <p id="quiz-german-plural" class="text-xs text-slate-400 mt-1">Plural: Abfahrten</p>
+                    </div>
+
+                    <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+                    <div id="quiz-feedback" class="hidden p-3.5 rounded-2xl text-xs font-bold text-center"></div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <button onclick="startNewQuiz()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 transition">
+                            <i class="fa-solid fa-rotate mr-1"></i> Restart Quiz
+                        </button>
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
+                            Next Question <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: ADD / IMPORT WORDS -->
+        <section id="tab-bulk" class="tab-content hidden space-y-6">
+            <div class="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-plus text-amber-500"></i> Add Single Word (<span id="bulk-level-label">A1</span>)
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1">German Word *</label>
+                            <input type="text" id="new-de" placeholder="e.g. der Apfel" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1">Plural</label>
+                            <input type="text" id="new-pl" placeholder="e.g. die Äpfel" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1">English Meaning *</label>
+                            <input type="text" id="new-en" placeholder="e.g. apple" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1">Urdu Meaning *</label>
+                            <input type="text" id="new-ur" dir="rtl" placeholder   <script>
+  (function () {
+    const STORAGE_KEY = "moon_german_vocab_v1";
+    const A1_ENDPOINT = "https://example.com/api/a1-vocabulary.json"; // Apna GET endpoint yahan dalein
+
+    const FALLBACK_A1_WORDS = [
+      {
+        id: 201,
+        german: "der Tisch",
+        plural: "die Tische",
+        english: "table",
+        urdu: "میز",
+        sentence: "Das Buch liegt auf dem Tisch.",
+        sentenceEn: "The book is on the table.",
+        sentenceUr: "کتاب میز پر رکھی ہے۔"
+      },
+      {
+        id: 202,
+        german: "der Stuhl",
+        plural: "die Stühle",
+        english: "chair",
+        urdu: "کرسی",
+        sentence: "Der Stuhl steht neben dem Tisch.",
+        sentenceEn: "The chair is next to the table.",
+        sentenceUr: "کرسی میز کے ساتھ رکھی ہے۔"
+      },
+      {
+        id: 203,
+        german: "das Fenster",
+        plural: "die Fenster",
+        english: "window",
+        urdu: "کھڑکی",
+        sentence: "Bitte öffnen Sie das Fenster.",
+        sentenceEn: "Please open the window.",
+        sentenceUr: "براہ کرم کھڑکی کھولیں۔"
+      }
+    ];
+
+    function mergeIntoA1(incomingWords) {
+      if (!Array.isArray(incomingWords) || incomingWords.length === 0) return;
+
+      let state = {};
+      try {
+        state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        state = {};
+      }
+
+      if (!Array.isArray(state.A1)) {
+        state.A1 = [];
+      }
+
+      const existingGerman = new Set(
+        state.A1.map((w) => (w.german || "").trim().toLowerCase())
+      );
+
+      incomingWords.forEach((word, idx) => {
+        if (!word || !word.german) return;
+        const key = word.german.trim().toLowerCase();
+        if (existingGerman.has(key)) return;
+
+        existingGerman.add(key);
+        state.A1.push({
+          id: word.id || Date.now() + idx,
+          german: word.german,
+          plural: word.plural || "—",
+          english: word.english || "",
+          urdu: word.urdu || "",
+          sentence: word.sentence || `${word.german} ist hier.`,
+          sentenceEn: word.sentenceEn || `${word.german} is here.`,
+          sentenceUr: word.sentenceUr || `${word.urdu || word.german} یہاں ہے۔`
+        });
+      });
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+      if (typeof window.switchLevel === "function" && window.currentLevel === "A1") {
+        window.vocabData = state;
+        window.switchLevel("A1");
+      }
+    }
+
+    // GET request to fetch A1 vocabulary
+    fetch(A1_ENDPOINT, { method: "GET" })
+      .then((res) => {
+        if (!res.ok) throw new Error("Network response was not ok");
+        return res.json();
+      })
+      .then((data) => {
+        const list = Array.isArray(data) ? data : data.A1;
+        mergeIntoA1(list && list.length ? list : FALLBACK_A1_WORDS);
+      })
+      .catch(() => {
+        // Agar URL abhi live nahi hai ya offline hai, to fallback A1 words add ho jayenge
+        mergeIntoA1(FALLBACK_A1_WORDS);
+      });
+  })();
+</script>
